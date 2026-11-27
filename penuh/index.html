@@ -26,6 +26,12 @@ main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
 #book{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 #book .pg{background:#fff}
 #book .pg img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.home{position:absolute;z-index:3;top:2.4%;right:4.2%;display:inline-flex;align-items:center;gap:.4em;height:max(30px,calc(var(--u)*6.2));padding:0 1.05em 0 .85em;border-radius:999px;background:rgba(255,255,255,.96);color:#151825;font:700 max(11px,calc(var(--u)*2.25))/1 Poppins,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home *{pointer-events:none}
+.home svg{width:1.45em;height:1.45em;flex:none}
+.home:hover{background:var(--yel)}
+#book.sm .home{padding:0;width:max(30px,calc(var(--u)*6.2));justify-content:center}
+#book.sm .home span{display:none}
 .hs{position:absolute;display:block;border-radius:3px;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
 .hs:hover,.hs:focus-visible{background:rgba(242,200,75,.22);outline:2px solid var(--org);outline-offset:0}
 footer{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px 16px}
@@ -110,7 +116,7 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
       </div>
       <h2>TERUS KE BAHAGIAN</h2>
       <div class="jump" id="jump"></div>
-      <p class="tip">Dalam buku, klik tajuk di halaman Kandungan untuk terus ke halaman itu. Butang Kandungan di atas membuka menu bila-bila masa.</p>
+      <p class="tip">Dalam buku, klik tajuk di halaman Kandungan untuk terus ke halaman itu. Butang rumah di setiap halaman membawa anda kembali ke Kandungan.</p>
       <p class="other">Mahu tentatif sahaja? <a href="../">Lihat versi tentatif (23 muka)</a></p>
     </div>
   </div>
@@ -154,7 +160,8 @@ $('jump').innerHTML=[`<button type="button" data-go="1"><b>≡</b><span>Kandunga
 function pagesHTML(){
   return Array.from({length:N},(_,i)=>{
     const hs=(D.hotspots[String(i)]||[]).map(h=>`<a class="hs" href="#hlm-${h.n}" data-go="${h.n}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Pergi ke halaman ${h.n}: ${esc(h.label)}"></a>`).join('');
-    return `<div class="pg" data-density="${i===0||i===LAST?'hard':'soft'}"><img src="${img(i)}" alt="${pname(i)}" loading="${i<4?'eager':'lazy'}">${hs}</div>`;
+    const home=i>1?`<a class="home" href="#hlm-1" data-go="1" aria-label="Kembali ke halaman Kandungan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Kandungan</span></a>`:'';
+    return `<div class="pg" data-density="${i===0||i===LAST?'hard':'soft'}"><img src="${img(i)}" alt="${pname(i)}" loading="${i<4?'eager':'lazy'}">${hs}${home}</div>`;
   }).join('');
 }
 const aud=$('aud'), mus=$('mus'), count=$('count');
@@ -168,8 +175,9 @@ function size(){
 function build(start){
   const s=size(); let el=$('book');
   if(flip){flip.destroy(); el=document.createElement('div'); el.id='book'; document.querySelector('main').appendChild(el);}
+  el.style.setProperty('--u',(s.w/100)+'px'); el.classList.toggle('sm',s.w<440);
   el.innerHTML=pagesHTML();
-  flip=new St.PageFlip(el,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850,drawShadow:true});
+  flip=new St.PageFlip(el,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850,drawShadow:true,showPageCorners:false});
   flip.loadFromHTML(el.querySelectorAll('.pg'));
   flip.on('flip',e=>{upd(e.data);rustle();});
   if(start) flip.turnToPage(start);
