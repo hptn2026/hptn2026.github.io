@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Program HPTN 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rasmi tetapi meriah, seperti membuka buku program di meja pendaftaran
+   IDEA: buku program bercetak yang diselak helai demi helai
+   PICTURE: buku itu sendiri, besar di tengah, dengan bayang di atas meja gelap
+   COLOUR and TYPE: navy HPTN #151825, jalur jingga-kuning-hijau, Poppins + Inter
+   LAYOUT: bar nipis di atas, buku di tengah, kawalan di bawah; satu muka di telefon */
+:root{color-scheme:dark;--bg:#151825;--bg2:#1E2233;--ink:#F4F5F8;--mut:#A9ADBD;--org:#E8742A;--yel:#F2C84B;--grn:#7CB342}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#22273a 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,14px)}
+.ttl{font:700 17px/1.2 Poppins,sans-serif;letter-spacing:.01em}
+.ttl small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.bar{height:4px;flex:none;background:linear-gradient(90deg,#D8432B,var(--org),var(--yel),var(--grn))}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px 10px}
+#book{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+#book .pg{background:#fff}
+#book .pg img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+footer{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px 16px}
+button,.btn{appearance:none;text-decoration:none;border:1px solid rgba(255,255,255,.18);background:var(--bg2);color:var(--ink);height:44px;min-width:44px;padding:0 14px;border-radius:22px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:rgba(255,255,255,.4)}
+button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+button svg{width:20px;height:20px}
+#count{min-width:92px;text-align:center;font:600 14px Inter,sans-serif;color:var(--mut)}
+#mus[aria-pressed=true]{background:var(--org);border-color:var(--org)}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(15,17,26,.86);backdrop-filter:blur(3px);text-align:center;padding:24px}
+#intro img{width:min(240px,46vw);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#intro h1{margin:0;font:800 clamp(24px,4vw,34px)/1.1 Poppins,sans-serif}
+#intro p{margin:0;color:var(--mut);max-width:420px}
+#open{height:52px;padding:0 28px;border:0;background:var(--org);font:700 16px Poppins,sans-serif;border-radius:26px}
+#intro .alt{background:none;border:0;color:var(--mut);height:auto;font-weight:400;text-decoration:underline;padding:6px}
+.hide{display:none!important}
+@media(max-width:600px){#musl{display:none}.ttl small{display:none}.ttl{font-size:14px}footer{gap:6px}button{padding:0 12px}#count{min-width:70px}}
+@media(prefers-reduced-motion:reduce){#intro{backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="ttl">Buku Program HPTN 2026<small>Hari Profesion Teknikal Negara · 1 – 2 Disember 2026 · BCCK, Kuching</small></div>
+  <div style="display:flex;align-items:center;gap:8px;flex:none"><a class="btn" href="penuh/">Buku penuh</a>
+  <button id="mus" type="button" aria-pressed="false" aria-label="Muzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="musl">Muzik</span></button></div>
+</header>
+<main><div id="book"></div></main>
+<footer>
+  <button id="first" type="button" aria-label="Muka pertama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button id="prev" type="button" aria-label="Muka sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div id="count" aria-live="polite">1 / 23</div>
+  <button id="next" type="button" aria-label="Muka seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</footer>
+<div id="intro">
+  <img src="p/01.jpg" alt="Kulit depan Buku Program HPTN 2026">
+  <h1>Buku Program HPTN 2026</h1>
+  <p>Selak setiap muka dengan klik atau leret di bucu halaman, atau guna anak panah papan kekunci.</p>
+  <button id="open" type="button">Buka buku</button>
+  <button id="quiet" class="alt" type="button">Buka tanpa muzik</button>
+  <p style="font-size:13px">Mahu buku penuh dengan menu Kandungan? <a href="penuh/" style="color:#F4F5F8">Lihat Buku Program penuh (40 muka)</a></p>
+</div>
+<audio id="aud" src="muzik.mp3" loop preload="auto"></audio>
+<script src="pageflip.js"></script>
+<script>
+{
+const N=23, W=794, H=1123;
+const book=document.getElementById('book');
+book.innerHTML=Array.from({length:N},(_,i)=>`<div class="pg" data-density="${i===0||i===N-1?'hard':'soft'}"><img src="p/${String(i+1).padStart(2,'0')}.jpg" alt="Muka ${i+1}" loading="${i<4?'eager':'lazy'}"></div>`).join('');
+const aud=document.getElementById('aud'), mus=document.getElementById('mus'), count=document.getElementById('count');
+let flip=null, ctx=null, musicOn=false;
+function size(){
+  const m=document.querySelector('main'); const aw=m.clientWidth-20, ah=m.clientHeight-20;
+  const single=aw<720;
+  let h=Math.min(ah, single? aw*H/W : (aw/2)*H/W); h=Math.max(h,300);
+  return {w:Math.round(h*W/H), h:Math.round(h), single};
+}
+function build(){
+  const s=size();
+  flip=new St.PageFlip(book,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850,drawShadow:true});
+  flip.loadFromHTML(book.querySelectorAll('.pg'));
+  flip.on('flip',e=>{upd(e.data);rustle();});
+  upd(0);
+}
+function upd(i){
+  const p=i+1; const o=flip&&flip.getOrientation&&flip.getOrientation()==='landscape';
+  count.textContent=(o&&p>1&&p<N? `${p}–${Math.min(p+1,N)}`:`${p}`)+' / '+N;
+}
+function rustle(){
+  if(!musicOn) return;
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const len=ctx.sampleRate*0.35, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,2.2)*0.5*(0.4+0.6*Math.sin(Math.PI*t));}
+    const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+    f.type='bandpass';f.frequency.value=2400;f.Q.value=0.6;g.gain.value=0.22;
+    s.buffer=b;s.connect(f).connect(g).connect(ctx.destination);s.start();
+  }catch(e){}
+}
+function setMusic(on){
+  musicOn=on; mus.setAttribute('aria-pressed',String(on));
+  document.getElementById('musl').textContent=on?'Muzik: Hidup':'Muzik: Senyap';
+  if(on){aud.volume=0.6;const pr=aud.play();if(pr&&pr.catch)pr.catch(()=>{musicOn=false;mus.setAttribute('aria-pressed','false');document.getElementById('musl').textContent='Muzik';});}
+  else aud.pause();
+}
+function start(withMusic){document.getElementById('intro').classList.add('hide'); setMusic(withMusic);}
+document.getElementById('open').addEventListener('click',()=>start(true));
+document.getElementById('quiet').addEventListener('click',()=>start(false));
+mus.addEventListener('click',()=>setMusic(!musicOn));
+document.getElementById('prev').addEventListener('click',()=>flip.flipPrev());
+document.getElementById('next').addEventListener('click',()=>flip.flipNext());
+document.getElementById('first').addEventListener('click',()=>flip.flip(0));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev();});
+build();
+let rt=null, lastSingle=size().single;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const s=size();const cur=flip.getCurrentPageIndex();
+  if(s.single!==lastSingle||true){lastSingle=s.single;flip.destroy();const nb=document.createElement('div');nb.id='book';document.querySelector('main').appendChild(nb);
+  nb.innerHTML=Array.from({length:N},(_,i)=>`<div class="pg" data-density="${i===0||i===N-1?'hard':'soft'}"><img src="p/${String(i+1).padStart(2,'0')}.jpg" alt="Muka ${i+1}"></div>`).join('');
+  flip=new St.PageFlip(nb,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850});
+  flip.loadFromHTML(nb.querySelectorAll('.pg'));flip.on('flip',e=>{upd(e.data);rustle();});flip.turnToPage(cur);upd(cur);}},250);});
+}
+</script>
+</body>
+</html>

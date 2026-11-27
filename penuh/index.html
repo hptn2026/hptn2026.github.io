@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Program HPTN 2026 · Versi Penuh</title>
+<meta name="description" content="Buku Program penuh Hari Profesion Teknikal Negara (HPTN) 2026, 1 – 2 Disember 2026, Borneo Convention Centre Kuching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rasmi tetapi meriah, seperti membuka buku program di meja pendaftaran
+   IDEA: buku program bercetak yang diselak, dengan halaman Kandungan yang boleh diklik terus
+   PICTURE: buku itu sendiri di tengah; menu bahagian di depan sebelum buku dibuka
+   COLOUR and TYPE: navy HPTN #151825, jalur jingga-kuning-hijau, Poppins + Inter
+   LAYOUT: bar nipis di atas, buku di tengah, kawalan di bawah; laci Kandungan dari kanan; satu muka di telefon */
+:root{color-scheme:dark;--bg:#151825;--bg2:#1E2233;--bg3:#1A1E2D;--ink:#F4F5F8;--mut:#A9ADBD;--org:#E8742A;--yel:#F2C84B;--grn:#7CB342}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#22273a 0%,var(--bg) 60%);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,14px)}
+.ttl{font:700 17px/1.2 Poppins,sans-serif;letter-spacing:.01em}
+.ttl small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.hbtns{display:flex;align-items:center;gap:8px;flex:none}
+.bar{height:4px;flex:none;background:linear-gradient(90deg,#D8432B,var(--org),var(--yel),var(--grn))}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px 10px}
+#book{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+#book .pg{background:#fff}
+#book .pg img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.hs{position:absolute;display:block;border-radius:3px;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.hs:hover,.hs:focus-visible{background:rgba(242,200,75,.22);outline:2px solid var(--org);outline-offset:0}
+footer{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px 16px}
+button,.btn{appearance:none;border:1px solid rgba(255,255,255,.18);background:var(--bg2);color:var(--ink);height:44px;min-width:44px;padding:0 14px;border-radius:22px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{border-color:rgba(255,255,255,.4)}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+button svg,.btn svg{width:20px;height:20px;flex:none}
+#count{min-width:128px;text-align:center;font:600 14px Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+#mus[aria-pressed=true]{background:var(--org);border-color:var(--org)}
+#menuBtn{background:var(--yel);border-color:var(--yel);color:#151825}
+#menuS{display:none}
+
+/* Laman depan: menu bahagian */
+#intro{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;align-items:center;justify-content:center;background:rgba(15,17,26,.9);backdrop-filter:blur(3px);padding:28px 20px}
+#intro .wrap{display:grid;grid-template-columns:auto minmax(0,470px);gap:44px;align-items:center;margin:auto}
+#intro .cov{width:min(270px,30vw);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.6);display:block}
+#intro h1{margin:0;font:800 clamp(24px,3.4vw,34px)/1.1 Poppins,sans-serif;text-wrap:balance}
+#intro .sub{margin:8px 0 0;color:var(--mut)}
+#intro .cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:20px}
+#open{height:52px;padding:0 28px;border:0;background:var(--org);font:700 16px Poppins,sans-serif;border-radius:26px}
+#intro .alt{background:none;border:0;color:var(--mut);height:auto;min-width:0;font-weight:400;text-decoration:underline;padding:6px}
+#intro h2{margin:26px 0 10px;font:700 12px Inter,sans-serif;letter-spacing:.14em;color:var(--yel)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jump button{height:auto;min-height:56px;padding:9px 14px;border-radius:12px;justify-content:flex-start;text-align:left;gap:12px;font:600 14px/1.25 Inter,sans-serif}
+.jump b{font:800 18px Poppins,sans-serif;color:var(--org);min-width:22px;text-align:center}
+.jump span small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:2px}
+#intro .tip{margin:14px 0 0;font-size:13px;color:var(--mut)}
+#intro .other{margin-top:10px;font-size:13px}
+#intro .other a{color:var(--ink)}
+@media(max-width:780px){#intro .wrap{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center;max-width:470px}#intro .cov{width:min(150px,36vw)}#intro .cta{justify-content:center}.jump button{text-align:left}}
+@media(max-height:640px) and (max-width:780px){#intro .cov{display:none}}
+
+/* Laci Kandungan */
+#scrim{position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.open{opacity:1;pointer-events:auto}
+#menu{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(400px,100vw);background:var(--bg3);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .28s ease;box-shadow:-24px 0 48px rgba(0,0,0,.45);visibility:hidden}
+#menu.open{transform:none;visibility:visible}
+#menu .mh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+#menu .mh h2{margin:0;font:700 18px Poppins,sans-serif}
+#menu .mh p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+#menu nav{flex:1;overflow:auto;padding:8px 10px 18px;overscroll-behavior:contain}
+#menu nav a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+#menu nav a .n{font:600 13px Inter,sans-serif;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+#menu nav a:hover{background:rgba(255,255,255,.06)}
+#menu nav a.sec{margin-top:12px;font:700 13.5px/1.3 Poppins,sans-serif;letter-spacing:.02em}
+#menu nav a.sec .n{color:var(--yel)}
+#menu nav a[aria-current=page]{background:rgba(232,116,42,.2)}
+#menu nav a[aria-current=page] .n{color:var(--org)}
+#menu .mf{flex:none;padding:12px 22px 18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--mut)}
+#menu .mf a{color:var(--ink)}
+.hide{display:none!important}
+@media(max-width:600px){#musl,#menuL{display:none}#menuS{display:inline}.ttl small{display:none}.ttl{font-size:14px}footer{gap:6px}button{padding:0 12px}#count{min-width:96px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#intro{backdrop-filter:none}#menu,#scrim{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="ttl">Buku Program HPTN 2026<small>Hari Profesion Teknikal Negara · 1 – 2 Disember 2026 · BCCK, Kuching</small></div>
+  <div class="hbtns">
+    <button id="menuBtn" type="button" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="menuL">Kandungan</span><span id="menuS">Menu</span></button>
+    <button id="mus" type="button" aria-pressed="false" aria-label="Muzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="musl">Muzik</span></button>
+  </div>
+</header>
+<main><div id="book"></div></main>
+<footer>
+  <button id="first" type="button" aria-label="Kulit depan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <button id="prev" type="button" aria-label="Muka sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div id="count" aria-live="polite">Kulit depan</div>
+  <button id="next" type="button" aria-label="Muka seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</footer>
+
+<div id="intro">
+  <div class="wrap">
+    <img class="cov" src="p/01.jpg" alt="Kulit depan Buku Program HPTN 2026">
+    <div>
+      <h1>Buku Program HPTN 2026</h1>
+      <p class="sub">Hari Profesion Teknikal Negara · 1 – 2 Disember 2026 · Borneo Convention Centre Kuching</p>
+      <div class="cta">
+        <button id="open" type="button">Buka buku</button>
+        <button id="quiet" class="alt" type="button">Buka tanpa muzik</button>
+      </div>
+      <h2>TERUS KE BAHAGIAN</h2>
+      <div class="jump" id="jump"></div>
+      <p class="tip">Dalam buku, klik tajuk di halaman Kandungan untuk terus ke halaman itu. Butang Kandungan di atas membuka menu bila-bila masa.</p>
+      <p class="other">Mahu tentatif sahaja? <a href="../">Lihat versi tentatif (23 muka)</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="scrim"></div>
+<aside id="menu" aria-label="Kandungan buku" aria-hidden="true">
+  <div class="mh">
+    <div><h2>Kandungan</h2><p>Klik untuk terus ke halaman</p></div>
+    <button id="close" type="button" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav id="nav"></nav>
+  <div class="mf">Mahu tentatif sahaja? <a href="../">Lihat versi tentatif (23 muka)</a></div>
+</aside>
+
+<audio id="aud" src="../muzik.mp3" loop preload="auto"></audio>
+<script src="../pageflip.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const D=window.BOOK, N=D.pages, W=794, H=1123, LAST=N-1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const img=i=>`p/${String(i+1).padStart(2,'0')}.jpg`;
+const tcase=s=>s.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/ Hptn /g,' HPTN ');
+const pname=i=>i===0?'Kulit depan':i===LAST?'Kulit belakang':'Hlm '+i;
+
+/* ---- menu data ---- */
+const secs=D.toc.filter(t=>t.kind==='sec').map(t=>{const m=t.label.match(/BAHAGIAN (\d+) · (.+)/);return {n:t.n,num:m[1],title:tcase(m[2])};});
+const items=[{n:0,label:'Kulit depan'},{n:1,label:'Kandungan'}];
+for(const t of D.toc){
+  if(t.kind==='sec'){const s=secs.find(x=>x.n===t.n);items.push({n:t.n,label:`Bahagian ${s.num} · ${s.title}`,sec:true});}
+  else items.push({n:t.n,label:t.label,raw:t.raw});
+}
+items.push({n:LAST,label:'Kulit belakang'});
+$('nav').innerHTML=items.map(it=>`<a href="#hlm-${it.n}" data-go="${it.n}"${it.sec?' class="sec"':''}><span class="n">${it.n===0||it.n===LAST?'':esc(it.raw||it.n)}</span><span>${esc(it.label)}</span></a>`).join('');
+$('jump').innerHTML=[`<button type="button" data-go="1"><b>≡</b><span>Kandungan<small>Hlm 1</small></span></button>`]
+  .concat(secs.map(s=>`<button type="button" data-go="${s.n}"><b>${s.num}</b><span>${esc(s.title)}<small>Hlm ${s.n}</small></span></button>`)).join('');
+
+/* ---- book ---- */
+function pagesHTML(){
+  return Array.from({length:N},(_,i)=>{
+    const hs=(D.hotspots[String(i)]||[]).map(h=>`<a class="hs" href="#hlm-${h.n}" data-go="${h.n}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Pergi ke halaman ${h.n}: ${esc(h.label)}"></a>`).join('');
+    return `<div class="pg" data-density="${i===0||i===LAST?'hard':'soft'}"><img src="${img(i)}" alt="${pname(i)}" loading="${i<4?'eager':'lazy'}">${hs}</div>`;
+  }).join('');
+}
+const aud=$('aud'), mus=$('mus'), count=$('count');
+let flip=null, ctx=null, musicOn=false, cur=0;
+function size(){
+  const m=document.querySelector('main'); const aw=m.clientWidth-20, ah=m.clientHeight-20;
+  const single=aw<720;
+  let h=Math.min(ah, single? aw*H/W : (aw/2)*H/W); h=Math.max(h,300);
+  return {w:Math.round(h*W/H), h:Math.round(h), single};
+}
+function build(start){
+  const s=size(); let el=$('book');
+  if(flip){flip.destroy(); el=document.createElement('div'); el.id='book'; document.querySelector('main').appendChild(el);}
+  el.innerHTML=pagesHTML();
+  flip=new St.PageFlip(el,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850,drawShadow:true});
+  flip.loadFromHTML(el.querySelectorAll('.pg'));
+  flip.on('flip',e=>{upd(e.data);rustle();});
+  if(start) flip.turnToPage(start);
+  upd(start||0);
+}
+function shown(i){
+  const land=flip&&flip.getOrientation&&flip.getOrientation()==='landscape';
+  if(land&&i>0&&i<LAST){const l=i%2?i:i-1;return [l,Math.min(l+1,LAST-1)];}
+  return [i];
+}
+function upd(i){
+  cur=i; const v=shown(i);
+  count.textContent=v.length>1?`Hlm ${v[0]} – ${v[1]}`:pname(v[0]);
+  for(const a of $('nav').querySelectorAll('a')){const n=+a.dataset.go; if(v.includes(n)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');}
+  try{history.replaceState(null,'',i>0?'#hlm-'+v[0]:location.pathname+location.search);}catch(e){}
+  preload(i+1,4);
+}
+function preload(from,k){for(let j=from;j<Math.min(N,from+k);j++){const im=new Image();im.src=img(j);}}
+function loadAround(n){
+  const ps=[n-1,n,n+1,n+2].filter(j=>j>=0&&j<N).map(j=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=img(j);}));
+  return Promise.race([Promise.all(ps),new Promise(r=>setTimeout(r,700))]);
+}
+async function goTo(n){
+  n=Math.max(0,Math.min(LAST,n|0)); closeMenu(); hideIntro();
+  if(shown(cur).includes(n)) return;
+  await loadAround(n);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) flip.turnToPage(n); else flip.flip(n);
+  upd(n);
+}
+function rustle(){
+  if(!musicOn) return;
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    const len=ctx.sampleRate*0.35, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-t,2.2)*0.5*(0.4+0.6*Math.sin(Math.PI*t));}
+    const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+    f.type='bandpass';f.frequency.value=2400;f.Q.value=0.6;g.gain.value=0.22;
+    s.buffer=b;s.connect(f).connect(g).connect(ctx.destination);s.start();
+  }catch(e){}
+}
+function setMusic(on){
+  musicOn=on; mus.setAttribute('aria-pressed',String(on));
+  $('musl').textContent=on?'Muzik: Hidup':'Muzik: Senyap';
+  if(on){aud.volume=0.6;const pr=aud.play();if(pr&&pr.catch)pr.catch(()=>{musicOn=false;mus.setAttribute('aria-pressed','false');$('musl').textContent='Muzik';});}
+  else aud.pause();
+}
+let introOpen=true;
+function hideIntro(withMusic){ if(!introOpen) return; introOpen=false; $('intro').classList.add('hide'); setMusic(withMusic!==false); }
+
+/* ---- drawer ---- */
+let lastFocus=null;
+function openMenu(){lastFocus=document.activeElement;$('menu').classList.add('open');$('scrim').classList.add('open');$('menu').setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');
+  const c=$('nav').querySelector('[aria-current]')||$('nav').querySelector('a'); c.scrollIntoView({block:'center'}); setTimeout(()=>c.focus({preventScroll:true}),60);}
+function closeMenu(){ if(!$('menu').classList.contains('open')) return; $('menu').classList.remove('open');$('scrim').classList.remove('open');$('menu').setAttribute('aria-hidden','true');$('menuBtn').setAttribute('aria-expanded','false'); if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go]'); if(!t) return;
+  e.preventDefault(); goTo(+t.dataset.go);
+});
+$('open').addEventListener('click',()=>hideIntro(true));
+$('quiet').addEventListener('click',()=>hideIntro(false));
+mus.addEventListener('click',()=>setMusic(!musicOn));
+$('menuBtn').addEventListener('click',()=>{ $('menu').classList.contains('open')?closeMenu():openMenu(); });
+$('close').addEventListener('click',closeMenu);
+$('scrim').addEventListener('click',closeMenu);
+$('prev').addEventListener('click',()=>flip.flipPrev());
+$('next').addEventListener('click',()=>flip.flipNext());
+$('first').addEventListener('click',()=>goTo(0));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeMenu();
+  if(introOpen||$('menu').classList.contains('open')) return;
+  if(e.key==='ArrowRight') flip.flipNext();
+  if(e.key==='ArrowLeft') flip.flipPrev();
+});
+
+const m0=location.hash.match(/^#hlm-(\d+)$/); const start=m0?Math.min(LAST,+m0[1]):0;
+build(start);
+let rt=null;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>build(cur),250);});
+}
+</script>
+</body>
+</html>
