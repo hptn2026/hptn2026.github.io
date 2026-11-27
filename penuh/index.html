@@ -175,7 +175,7 @@ function size(){
 function build(start){
   const s=size(); let el=$('book');
   if(flip){flip.destroy(); el=document.createElement('div'); el.id='book'; document.querySelector('main').appendChild(el);}
-  el.style.setProperty('--u',(s.w/100)+'px'); el.classList.toggle('sm',s.w<440);
+  el.style.setProperty('--u',(s.w/100)+'px'); el.classList.toggle('sm',s.w<400);
   el.innerHTML=pagesHTML();
   flip=new St.PageFlip(el,{width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:s.single,mobileScrollSupport:false,maxShadowOpacity:0.45,flippingTime:850,drawShadow:true,showPageCorners:false});
   flip.loadFromHTML(el.querySelectorAll('.pg'));
