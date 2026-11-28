@@ -43,6 +43,7 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
 #mus[aria-pressed=true]{background:var(--org);border-color:var(--org)}
 #menuBtn{background:var(--yel);border-color:var(--yel);color:#151825}
 #menuS{display:none}
+#zoomBtn{background:var(--org);border-color:var(--org)}
 
 /* Laman depan: menu bahagian */
 #intro{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;align-items:center;justify-content:center;background:rgba(15,17,26,.9);backdrop-filter:blur(3px);padding:28px 20px}
@@ -84,6 +85,8 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
 #menu .mf a{color:var(--ink)}
 .hide{display:none!important}
 @media(max-width:600px){#musl,#menuL{display:none}#menuS{display:inline}.ttl small{display:none}.ttl{font-size:14px}footer{gap:6px}button{padding:0 12px}#count{min-width:96px;font-size:13px}}
+@media(max-width:400px){#count{min-width:84px}}
+@media(max-width:340px){#zoomL{display:none}}
 @media(prefers-reduced-motion:reduce){#intro{backdrop-filter:none}#menu,#scrim{transition:none}}
 </style>
 </head>
@@ -102,6 +105,7 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
   <button id="prev" type="button" aria-label="Muka sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
   <div id="count" aria-live="polite">Kulit depan</div>
   <button id="next" type="button" aria-label="Muka seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button id="zoomBtn" type="button" aria-label="Zum halaman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span id="zoomL">Zum</span></button>
 </footer>
 
 <div id="intro">
@@ -116,7 +120,7 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
       </div>
       <h2>TERUS KE BAHAGIAN</h2>
       <div class="jump" id="jump"></div>
-      <p class="tip">Dalam buku, klik tajuk di halaman Kandungan untuk terus ke halaman itu. Butang rumah di setiap halaman membawa anda kembali ke Kandungan.</p>
+      <p class="tip">Dalam buku, klik tajuk di halaman Kandungan untuk terus ke halaman itu. Butang rumah di setiap halaman membawa anda kembali ke Kandungan. Tekan butang <b>Zum</b> untuk membesarkan halaman.</p>
       <p class="other">Mahu tentatif sahaja? <a href="../">Lihat versi tentatif (23 muka)</a></p>
     </div>
   </div>
@@ -135,6 +139,7 @@ button svg,.btn svg{width:20px;height:20px;flex:none}
 <audio id="aud" src="../muzik.mp3" loop preload="auto"></audio>
 <script src="../pageflip.js"></script>
 <script src="data.js"></script>
+<script src="../zoom.js"></script>
 <script>
 {
 const D=window.BOOK, N=D.pages, W=794, H=1123, LAST=N-1;
@@ -247,6 +252,9 @@ $('scrim').addEventListener('click',closeMenu);
 $('prev').addEventListener('click',()=>flip.flipPrev());
 $('next').addEventListener('click',()=>flip.flipNext());
 $('first').addEventListener('click',()=>goTo(0));
+HZoom.init({count:N,img,hi:i=>`z/${String(i+1).padStart(2,'0')}.jpg`,label:pname,
+  onClose:n=>{ if(!shown(cur).includes(n)){ flip.turnToPage(n); upd(n); } }});
+$('zoomBtn').addEventListener('click',()=>{ closeMenu(); HZoom.open(shown(cur)[0]); });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape') closeMenu();
   if(introOpen||$('menu').classList.contains('open')) return;

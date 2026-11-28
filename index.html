@@ -31,6 +31,7 @@ button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 button svg{width:20px;height:20px}
 #count{min-width:92px;text-align:center;font:600 14px Inter,sans-serif;color:var(--mut)}
 #mus[aria-pressed=true]{background:var(--org);border-color:var(--org)}
+#zoomBtn{background:var(--org);border-color:var(--org)}
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(15,17,26,.86);backdrop-filter:blur(3px);text-align:center;padding:24px}
 #intro img{width:min(240px,46vw);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #intro h1{margin:0;font:800 clamp(24px,4vw,34px)/1.1 Poppins,sans-serif}
@@ -39,6 +40,7 @@ button svg{width:20px;height:20px}
 #intro .alt{background:none;border:0;color:var(--mut);height:auto;font-weight:400;text-decoration:underline;padding:6px}
 .hide{display:none!important}
 @media(max-width:600px){#musl{display:none}.ttl small{display:none}.ttl{font-size:14px}footer{gap:6px}button{padding:0 12px}#count{min-width:70px}}
+@media(max-width:340px){#zoomL{display:none}}
 @media(prefers-reduced-motion:reduce){#intro{backdrop-filter:none}}
 </style>
 </head>
@@ -55,17 +57,19 @@ button svg{width:20px;height:20px}
   <button id="prev" type="button" aria-label="Muka sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
   <div id="count" aria-live="polite">1 / 23</div>
   <button id="next" type="button" aria-label="Muka seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button id="zoomBtn" type="button" aria-label="Zum halaman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span id="zoomL">Zum</span></button>
 </footer>
 <div id="intro">
   <img src="p/01.jpg" alt="Kulit depan Buku Program HPTN 2026">
   <h1>Buku Program HPTN 2026</h1>
-  <p>Selak setiap muka dengan klik atau leret di bucu halaman, atau guna anak panah papan kekunci.</p>
+  <p>Selak setiap muka dengan klik atau leret di bucu halaman, atau guna anak panah papan kekunci. Tekan butang <b>Zum</b> untuk membesarkan halaman.</p>
   <button id="open" type="button">Buka buku</button>
   <button id="quiet" class="alt" type="button">Buka tanpa muzik</button>
   <p style="font-size:13px">Mahu buku penuh dengan menu Kandungan? <a href="penuh/" style="color:#F4F5F8">Lihat Buku Program penuh (40 muka)</a></p>
 </div>
 <audio id="aud" src="muzik.mp3" loop preload="auto"></audio>
 <script src="pageflip.js"></script>
+<script src="zoom.js"></script>
 <script>
 {
 const N=23, W=794, H=1123;
@@ -114,6 +118,10 @@ mus.addEventListener('click',()=>setMusic(!musicOn));
 document.getElementById('prev').addEventListener('click',()=>flip.flipPrev());
 document.getElementById('next').addEventListener('click',()=>flip.flipNext());
 document.getElementById('first').addEventListener('click',()=>flip.flip(0));
+const pad2=i=>String(i+1).padStart(2,'0');
+HZoom.init({count:N,img:i=>`p/${pad2(i)}.jpg`,hi:i=>`z/${pad2(i)}.jpg`,label:i=>`Muka ${i+1} / ${N}`,
+  onClose:n=>{ const c=flip.getCurrentPageIndex(); const land=flip.getOrientation&&flip.getOrientation()==='landscape'; const vis=land&&c>0&&c<N-1?[c%2?c:c-1,(c%2?c:c-1)+1]:[c]; if(!vis.includes(n)){ flip.turnToPage(n); upd(n); } }});
+document.getElementById('zoomBtn').addEventListener('click',()=>{ const c=flip.getCurrentPageIndex(); const land=flip.getOrientation&&flip.getOrientation()==='landscape'; HZoom.open(land&&c>0&&c<N-1?(c%2?c:c-1):c); });
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev();});
 build();
 let rt=null, lastSingle=size().single;
