@@ -1,4 +1,4 @@
-/* Paparan zum halaman: cubit / ketik dua kali / roda tetikus untuk zum, seret untuk alih, leret untuk tukar muka. */
+/* Paparan zoom halaman: cubit / ketik dua kali / roda tetikus untuk zoom, seret untuk alih, leret untuk tukar muka. */
 (function () {
   const MAX = 5, PW = 794, PH = 1123;
   const css = `
@@ -36,15 +36,15 @@
   function mount() {
     const sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
     el = document.createElement('div'); el.id = 'hz'; el.hidden = true;
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Zum halaman');
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Zoom halaman');
     el.innerHTML = `<div class="zb"><div class="zl" id="hzl"></div><div class="zg">
-<button type="button" id="hzo" aria-label="Zum keluar">${I.minus}</button><span class="zpct" id="hzp">100%</span>
-<button type="button" id="hzi" aria-label="Zum masuk">${I.plus}</button>
-<button type="button" id="hzc" class="zc" aria-label="Tutup zum">${I.x}<span>Tutup</span></button></div></div>
+<button type="button" id="hzo" aria-label="Zoom keluar">${I.minus}</button><span class="zpct" id="hzp">100%</span>
+<button type="button" id="hzi" aria-label="Zoom masuk">${I.plus}</button>
+<button type="button" id="hzc" class="zc" aria-label="Tutup zoom">${I.x}<span>Tutup</span></button></div></div>
 <div class="zs" id="hzs"><img id="hzm" alt="" draggable="false">
 <button type="button" class="zn zp" id="hzprev" aria-label="Muka sebelum">${I.l}</button>
 <button type="button" class="zn zx" id="hznext" aria-label="Muka seterusnya">${I.r}</button></div>
-<div class="zh">Cubit atau ketik dua kali untuk zum · seret untuk alih · leret untuk tukar muka</div>`;
+<div class="zh">Cubit atau ketik dua kali untuk zoom · seret untuk alih · leret untuk tukar muka</div>`;
     document.body.appendChild(el);
     const q = id => el.querySelector('#' + id);
     st = q('hzs'); im = q('hzm'); lbl = q('hzl'); pct = q('hzp'); bPrev = q('hzprev'); bNext = q('hznext');
